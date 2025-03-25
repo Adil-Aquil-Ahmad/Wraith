@@ -1,13 +1,10 @@
-from flask import Flask, jsonify, render_template, request, redirect, url_for, session
+from flask import Flask, jsonify, render_template
 from newsbot import *
 
 app = Flask(__name__)
 app.secret_key = "your_secret_key"
 
-c_username = 'Wraith'
-c_password = '********'
-
-@app.route('/', methods=['GET', 'POST'])
+@app.route('/')
 def home():
     return render_template('home.html')
 
@@ -36,4 +33,4 @@ def middleeast_news():
     return jsonify(fetch_nytimes_middleast())
 
 if __name__ == "__main__":
-    app.run("0.0.0.0",debug=True, port=8000)
+    app.run(host="127.0.0.1", port=8000, debug=True)

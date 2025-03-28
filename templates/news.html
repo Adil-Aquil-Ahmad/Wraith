@@ -6,7 +6,7 @@
     <title>News Portal</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="../static/JS/Home.js"></script>
-    <link rel="stylesheet" href="../static/CSS/Style.css">
+    <link rel="stylesheet" href="../static/CSS/News.css">
     <link rel="stylesheet" href="../static/CSS/Lightmode.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,9 @@
     <header>
         <div class="nav-container">
             <div class="logo">Daily News</div>
-            <button class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
             <nav id="nav-menu">
                 <a onclick="fetchNews('all')">World</a>
                 <a onclick="fetchNews('africa')">Africa</a>
@@ -26,14 +28,18 @@
                 <a onclick="fetchNews('asiapac')">Asia-Pacific</a>
                 <a onclick="fetchNews('europe')">Europe</a>
                 <a onclick="fetchNews('middleeast')">Middle East</a>
-                
             </nav>
-                <div class="tdnn" onclick="toggleDarkMode()">
-                    <div class="moon">
-                   </div>
-               </div>
+            
+            <<button class="chat-btn" onclick="window.location.href='/chat'">
+                <i class="fas fa-ghost"></i> Access Encrypted Chat
+            </button>            
+    
+            <div class="tdnn" onclick="toggleDarkMode()">
+                <div class="moon"></div>
+            </div>
         </div>
     </header>
+    
 
     <div class="search-container">
         <input type="text" id="news-search" placeholder="Search news..." onkeyup="filterNews()">

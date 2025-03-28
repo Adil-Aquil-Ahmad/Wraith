@@ -214,6 +214,28 @@ nav a {
     background: rgba(0, 0, 0, 0.8);
 }
 
+.chat-btn {
+    background: none;
+    border: 2px solid #fff;
+    color: white;
+    padding: 8px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 5px;
+    transition: 0.3s ease-in-out;
+}
+
+.chat-btn i {
+    font-size: 20px;
+}
+
+.chat-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
 
 
 @media (max-width: 1200px) {

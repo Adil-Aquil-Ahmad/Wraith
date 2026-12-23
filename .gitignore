@@ -1,6 +1,8 @@
 # Tor directories and hidden service keys
 tor/
 tor1/
+hs_ed25519_*
+hostname
 
 # Python cache and compiled files
 __pycache__/

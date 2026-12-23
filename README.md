@@ -208,3 +208,17 @@ The application will:
 pyinstaller --name WraithApp --onefile --windowed app.py
 ```
 
+
+## Configuration
+
+Wraith reads its secrets from environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string for the forum (for example a MongoDB Atlas `mongodb+srv://…` URI) |
+| `SECRET_KEY` | Flask session signing key (a random one is generated per run if unset) |
+
+```bash
+export MONGODB_URI="mongodb+srv://<user>:<password>@<cluster>/?appName=Wraith"
+python app.py
+```

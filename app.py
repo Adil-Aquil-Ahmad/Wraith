@@ -26,10 +26,12 @@ import hashlib
 
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "AdilAAhmad"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 app.config['SESSION_TYPE'] = 'filesystem'
 socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
-uri = "mongodb+srv://adilaquil2005:XXXXXXXXXXXXXXXX@wraith.fgvesko.mongodb.net/?appName=Wraith"
+uri = os.environ.get("MONGODB_URI")
+if not uri:
+    raise RuntimeError("Set MONGODB_URI to your MongoDB connection string (see README).")
 client = MongoClient(uri, tlsCAFile=certifi.where(), server_api=ServerApi('1'))
 db = client["Wraith"]
 posts_collection = db["forum_db"]
